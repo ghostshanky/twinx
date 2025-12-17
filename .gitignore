@@ -1,0 +1,29 @@
+# Tools
+tools/
+*.zip
+
+# Windows Build
+twinx/pc/build/
+*.exe
+*.obj
+*.lib
+*.pdb
+*.ilk
+*.exp
+
+# Android Build
+twinx/android/.gradle/
+twinx/android/local.properties
+twinx/android/app/build/
+*.apk
+
+# Node / Electron
+node_modules/
+dist/
+release/
+npm-debug.log
+
+# IDEs
+.vscode/
+.idea/
+*.iml
