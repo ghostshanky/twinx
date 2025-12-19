@@ -5,7 +5,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 # Prefer a system OpenSSL installation when available
-find_package(OpenSSL)
+if(EXISTS "C:/Program Files/OpenSSL-Win64")
+    set(OPENSSL_ROOT_DIR "C:/Program Files/OpenSSL-Win64")
+endif()
+set(OPENSSL_USE_STATIC_LIBS ON)
+find_package(OpenSSL REQUIRED)
 
 include_directories(${CMAKE_SOURCE_DIR})
 
@@ -51,8 +55,8 @@ target_link_libraries(TwinxService PRIVATE twinx_core)
 if (WIN32)
     # Core system libs required for capture/encoding and networking
     target_link_libraries(twinx_core PRIVATE ws2_32 d3d11 dxgi mfplat mfreadwrite Mfuuid Ole32 Crypt32)
-    target_link_libraries(TwinxService PRIVATE ws2_32 Ole32)
-    target_compile_definitions(TwinxService PRIVATE WIN32_LEAN_AND_MEAN)
+    target_link_libraries(TwinxService PRIVATE ws2_32 Ole32 wmcodecdspuuid)
+    target_compile_definitions(TwinxService PRIVATE WIN32_LEAN_AND_MEAN UNICODE _UNICODE)
 endif()
 
 if (OpenSSL_FOUND)

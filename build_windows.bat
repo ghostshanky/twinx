@@ -24,11 +24,11 @@ mkdir "twinx\pc\build"
 cd "twinx\pc\build"
 
 echo Configuring...
-cmake -G "Visual Studio 16 2019" -A x64 ..
+cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release ..
 if %errorlevel% neq 0 exit /b 1
 
 echo Building...
-cmake --build . --config Release
+cmake --build . --verbose
 if %errorlevel% neq 0 exit /b 1
 
 echo Build Complete.

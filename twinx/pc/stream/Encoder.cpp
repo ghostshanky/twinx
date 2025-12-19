@@ -3,6 +3,7 @@
 #include <mfidl.h>
 #include <Mferror.h>
 #include <comdef.h>
+#include <wmcodecdsp.h>
 #include "../core/util/Log.h"
 
 Encoder::Encoder() : transform_(nullptr), inputType_(nullptr), outputType_(nullptr), sample_(nullptr), initialized_(false) {

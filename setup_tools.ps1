@@ -53,4 +53,39 @@ if (-not (Test-Path "$gradleDest\bin\gradle.bat")) {
     Write-Host "Gradle already present."
 }
 
+# --- OpenSSL Setup ---
+$opensslVersion = "3.3.0" 
+$opensslZipName = "openssl-3.3.0.zip" 
+# FireDaemon verified direct link
+$opensslUrl = "https://mirror.firedaemon.com/OpenSSL/openssl-3.3.0.zip"
+
+$opensslDest = Join-Path $toolsDir "openssl"
+
+if (-not (Test-Path "$opensslDest\bin\openssl.exe")) {
+    Write-Host "Downloading OpenSSL..."
+    $zipPath = Join-Path $toolsDir "openssl.zip"
+    try {
+        Invoke-WebRequest -Uri $opensslUrl -OutFile $zipPath
+        
+        Write-Host "Extracting OpenSSL..."
+        Expand-Archive -Path $zipPath -DestinationPath $toolsDir -Force
+        
+        # Check extraction structure. Usually it extracts to a folder like OpenSSL-Win64
+        $extractedItems = Get-ChildItem -Path $toolsDir -Directory | Where-Object { $_.Name -like "OpenSSL*" -and $_.Name -ne "openssl" }
+        if ($extractedItems) {
+             # Move contents or rename
+             $source = $extractedItems[0].FullName
+             if (Test-Path $opensslDest) { Remove-Item -Recurse -Force $opensslDest }
+             Rename-Item -Path $source -NewName "openssl"
+        }
+        
+        Remove-Item $zipPath
+        Write-Host "OpenSSL installed to $opensslDest"
+    } catch {
+        Write-Host "Failed to download/install OpenSSL: $_"
+    }
+} else {
+    Write-Host "OpenSSL already present."
+}
+
 Write-Host "Toolchain provisioning complete."

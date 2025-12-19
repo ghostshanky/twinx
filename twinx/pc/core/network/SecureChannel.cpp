@@ -1,5 +1,5 @@
 #include "SecureChannel.h"
-#include "../../crypto/Crypto.h"
+#include "../crypto/Crypto.h"
 #include <winsock2.h>
 #include <vector>
 #include <string>

@@ -1,5 +1,5 @@
 #include "StreamSender.h"
-#include "../network/SecureChannel.h"
+#include "../core/network/SecureChannel.h"
 #include "../../protocol/message_types.h"
 #include <cstring>
 

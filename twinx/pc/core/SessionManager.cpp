@@ -1,3 +1,6 @@
+#define WIN32_LEAN_AND_MEAN
+#include <winsock2.h>
+#include <windows.h>
 #include "SessionManager.h"
 #include "network/SecureChannel.h"
 #include "../screen/DxgiCapture.h"
@@ -7,7 +10,6 @@
 #include "../../protocol/message_types.h"
 #include <iostream>
 #include <vector>
-#include <winsock2.h>
 #include <cstring>
 #include "../core/util/Log.h"
 #include "../stream/FrameCapturer.h"

@@ -11,7 +11,7 @@ SERVICE_STATUS TwinxService::status{};
 SERVICE_STATUS_HANDLE TwinxService::statusHandle = nullptr;
 
 void WINAPI TwinxService::ServiceMain(DWORD, LPWSTR*) {
-    statusHandle = RegisterServiceCtrlHandler(L"TwinxService", ServiceCtrlHandler);
+    statusHandle = RegisterServiceCtrlHandlerW(L"TwinxService", &TwinxService::ServiceCtrlHandler);
 
     status.dwServiceType = SERVICE_WIN32_OWN_PROCESS;
     status.dwCurrentState = SERVICE_RUNNING;
@@ -31,10 +31,11 @@ void WINAPI TwinxService::ServiceCtrlHandler(DWORD ctrl) {
 
 void TwinxService::Run() {
     // Start LAN discovery broadcaster on its own thread (managed)
+    // Start LAN discovery broadcaster on its own thread (managed)
     startDiscovery();
 
     // start named pipe IPC for UI
-    startNamedPipeServer();
+    NamedPipeServer::instance().start();
 
     // Keep track of session threads here; TcpServer will spawn threads
     // which will run the per-client SessionManager loop. Provide an onClient
@@ -57,5 +58,30 @@ void TwinxService::Run() {
     // Stop server and discovery cleanly
     stopTcpServer();
     stopDiscovery();
-    stopNamedPipeServer();
+    NamedPipeServer::instance().stop();
+}
+
+
+// Forward declaration of the installer function
+void installService();
+
+// Entry point
+extern "C" int wmain(int argc, wchar_t* argv[]) {
+    // If command-line "install" is passed, install the service
+    if (argc > 1 && lstrcmpiW(argv[1], L"install") == 0) {
+        installService();
+        return 0;
+    }
+
+    // Otherwise, start the service dispatcher
+    SERVICE_TABLE_ENTRYW ServiceTable[] = {
+        { (LPWSTR)L"TwinxService", (LPSERVICE_MAIN_FUNCTIONW)TwinxService::ServiceMain },
+        { NULL, NULL }
+    };
+
+    if (!StartServiceCtrlDispatcherW(ServiceTable)) {
+        return GetLastError();
+    }
+
+    return 0;
 }
